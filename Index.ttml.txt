@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>กลิ่นที่ใช่ Personality Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#fdfdfd; margin:0; padding:20px; }
+    .quiz-container { max-width:600px; margin:auto; }
+    h1 { text-align:center; }
+    .question { margin:20px 0; }
+    .options button {
+      display:block; width:100%; margin:5px 0; padding:10px;
+      border:1px solid #ccc; border-radius:5px; background:#fff; cursor:pointer;
+    }
+    .options button:hover { background:#f0f0f0; }
+    #result-card {
+      margin-top:30px; padding:20px; border-radius:10px;
+      background:#fafafa; border:1px solid #ddd;
+    }
+    .emoji { font-size:2em; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>🌌 ค้นหากลิ่นที่ใช่สำหรับคุณ</h1>
+    <div id="quiz"></div>
+    <button onclick="showResult()">ดูผลลัพธ์</button>
+    <div id="result-card"></div>
+  </div>
+
+  <script>
+    const questions = [
+      "หลังจากวันที่เหนื่อย คุณอยาก…",
+      "บรรยากาศที่คุณชอบ",
+      "เวลาคุณเครียด",
+      "สิ่งที่คุณต้องการตอนนี้",
+      "สถานที่ที่อยากไป",
+      "เวลาว่างคุณชอบ…",
+      "คุณอยากเริ่มวันแบบไหน",
+      "คุณรู้สึกดีเมื่อ…",
+      "คุณอยากให้ตัวเองเป็นแบบไหน",
+      "คุณชอบช่วงเวลาไหนที่สุด"
+    ];
+
+    const options = [
+      ["A. พักผ่อน","B. อยู่เงียบๆ","C. ออกไปรีเฟรช","D. ทำอะไรให้รู้สึกดี"],
+      ["A. สงบ","B. นิ่ง","C. สดชื่น","D. อบอุ่น"],
+      ["A. นอนพัก","B. อยู่คนเดียว","C. ออกไปเดิน","D. หาอะไรทำให้มีความสุข"],
+      ["A. การพักผ่อน","B. สมาธิ","C. พลัง","D. ความสุข"],
+      ["A. ห้องนอน","B. ที่เงียบ","C. ธรรมชาติ","D. คาเฟ่"],
+      ["A. พักผ่อน","B. นั่งเงียบๆ","C. ออกไปข้างนอก","D. ทำสิ่งที่ชอบ"],
+      ["A. สบายๆ ไม่เร่งรีบ","B. เงียบๆ มีสมาธิ","C. สดชื่น กระปรี้กระเปร่า","D. อารมณ์ดี"],
+      ["A. ได้นอนเต็มอิ่ม","B. ใจสงบ","C. ได้สูดอากาศดีๆ","D. มีความสุขกับตัวเอง"],
+      ["A. ผ่อนคลาย","B. มีสมาธิ","C. มีพลัง","D. มีความสุข"],
+      ["A. ก่อนนอน","B. ตอนเงียบๆ คนเดียว","C. ตอนเช้า","D. เวลามีความสุขกับคนอื่น"]
+    ];
+
+    const mapping = {
+      "A":"🌙 Sleep Night - Lavender · Chamomile · Vanilla",
+      "B":"🪨 Calm Mind - Sandalwood · Chamomile · Lavender",
+      "C":"🍃 Fresh Day - Lemon · Eucalyptus · Peppermint",
+      "D":"🌸 Sweet Love / ☕ Coffee Mood - Rose · Peach · Vanilla OR Coffee · Vanilla · Sandalwood"
+    };
+
+    let answers = [];
+
+    function loadQuiz(){
+      const quizDiv = document.getElementById("quiz");
+      quizDiv.innerHTML="";
+      questions.forEach((q,i)=>{
+        let html = `<div class="question"><p>${i+1}. ${q}</p><div class="options">`;
+        options[i].forEach(opt=>{
+          html += `<button onclick="selectAnswer(${i},'${opt.charAt(0)}')">${opt}</button>`;
+        });
+        html += "</div></div>";
+        quizDiv.innerHTML += html;
+      });
+    }
+
+    function selectAnswer(qIndex, choice){
+      answers[qIndex] = choice;
+    }
+
+    function showResult(){
+      let count = {A:0,B:0,C:0,D:0};
+      answers.forEach(a=>{ if(a) count[a]++; });
+      let maxChoice = Object.keys(count).reduce((a,b)=> count[a]>count[b]?a:b);
+      document.getElementById("result-card").innerHTML =
+        `<h2>ผลลัพธ์ของคุณคือ:</h2><p class="emoji">${mapping[maxChoice]}</p>`;
+    }
+
+    loadQuiz();
+  </script>
+</body>
+</html>
